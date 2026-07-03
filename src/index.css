@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background-main: #121212;
+  --color-background-sidebar: #161616;
+  --color-background-card: #1E1E1E;
+  --color-background-elevated: #262626;
+  --color-background-pill: #2A2A2A;
+
+  --color-brand-gold: #D99E48;
+  --color-live-red: #E53935;
+
+  --color-text-primary: #F3F4F6;
+  --color-text-secondary: #9CA3AF;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", "Geist", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background-main text-text-primary font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-text-primary;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .translate-z-4 { transform: translateZ(4px); }
+  .translate-z--4 { transform: translateZ(-4px); }
+  .rotate-x-90 { transform: rotateX(90deg); }
+  .-rotate-x-90 { transform: rotateX(-90deg); }
+  .rotate-y-90 { transform: rotateY(90deg); }
+  .-rotate-y-90 { transform: rotateY(-90deg); }
+
+  /* Additional transforms for isometric feel */
+  .isometric-view {
+    transform: rotateX(30deg) rotateY(-45deg);
+  }
+}
+
+/* Custom scrollbar for dark mode */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background-main;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neutral-700;
+}
